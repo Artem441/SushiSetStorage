@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Belchikov_453501.UI.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Belchikov_453501.UI"
+    xmlns:pages="clr-namespace:Belchikov_453501.UI.Pages"
+    Title="Belchikov_453501.UI">
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+    <ShellContent
+        Title="SushiSets list"
+        ContentTemplate="{DataTemplate pages:SushiSets}"
+        Route="SushiSets"/>
+
+</Shell>
