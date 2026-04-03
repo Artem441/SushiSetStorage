@@ -35,7 +35,7 @@ public static class MauiProgram
         var dataDirectory = FileSystem.Current.AppDataDirectory + "/";
         if (connStr != null) connStr = string.Format(connStr, dataDirectory);
         
-        Console.WriteLine($"DB_PATH_FOR_RIDER: {dataDirectory}SushiSets.db");
+        //Console.WriteLine($"DB_PATH_FOR_RIDER: {dataDirectory}SushiSets.db");
         
         var options = new DbContextOptionsBuilder<AppDbContext>()
             .UseSqlite(connStr)

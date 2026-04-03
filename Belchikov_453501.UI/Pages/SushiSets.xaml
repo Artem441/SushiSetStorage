@@ -18,7 +18,7 @@
     </ContentPage.Behaviors>
     <ContentPage.Resources>
         <toolkit:IsNotNullConverter x:Key="IsNotNullConverter" />
-        <converter:AmountToColorValueConverter x:Key="ConverterKey"/>
+        <converter:AmountToColorValueConverter x:Key="ConverterKey" />
     </ContentPage.Resources>
     <ContentPage.Content>
         <Grid RowDefinitions="Auto, Auto, *" Padding="15">
@@ -68,6 +68,15 @@
                                 Stroke="{Binding Amount, Converter={StaticResource ConverterKey}}"
                                 StrokeThickness="3"
                                 BackgroundColor="WhiteSmoke">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding
+                                    Source={RelativeSource
+                                    AncestorType={x:Type models:SushiSetsViewModel} },
+                                    Path=ShowDetailsCommand}" 
+                                    CommandParameter="{Binding}">
+                                </TapGestureRecognizer>
+                            </Border.GestureRecognizers>
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="8" />
                             </Border.StrokeShape>

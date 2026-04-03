@@ -1,10 +1,10 @@
 using Belchikov_453501.Application.SushiUseCases.Queries.Requests;
 using CommunityToolkit.Mvvm.Input;
-
-namespace Belchikov_453501.UI.ViewModels;
-
 using CommunityToolkit.Mvvm.ComponentModel;
 using System.Collections.ObjectModel;
+using Belchikov_453501.UI.Pages;
+
+namespace Belchikov_453501.UI.ViewModels;
 
 public partial class SushiSetsViewModel : ObservableObject
 {
@@ -22,17 +22,19 @@ public partial class SushiSetsViewModel : ObservableObject
     [RelayCommand]
     private async Task UpdateSetList() => await GetSets();
 
-    //[RelayCommand]
-    //async Task UpdateItemList() => await GetItems();
 
     [RelayCommand]
-    private async Task UpdateMembersList()
+    private async Task UpdateMembersList() => await GetItems();
+
+    [RelayCommand]
+    private async Task ShowDetails() => await GotoDetailsPage();
+
+    private async Task GotoDetailsPage()
     {
-        if (SelectedSet is null) return; // <-- защита от null
-        await GetItems();
+        await Shell.Current.GoToAsync(nameof(ItemDetails));
     }
-    
-    
+
+
     private async Task GetSets()
     {
         var sets = await _mediator.Send(new GetAllSetsRequest());

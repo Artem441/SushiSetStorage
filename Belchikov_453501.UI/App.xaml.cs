@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using Belchikov_453501.UI.Pages;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Belchikov_453501.UI;
 
@@ -9,13 +10,15 @@ public partial class App : Microsoft.Maui.Controls.Application
     {
         InitializeComponent();
         MainPage = new AppShell();
+        Routing.RegisterRoute(nameof(ItemDetails),
+            typeof(ItemDetails));
     }
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
         var window = base.CreateWindow(activationState);
-        const double desiredWidth = 470;
-        const double desiredHeight = 730;
+        const double desiredWidth = 460;
+        const double desiredHeight = 740;
 
         window.Width = desiredWidth;
         window.Height = desiredHeight;
