@@ -9,6 +9,17 @@
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="NormalText" TargetType="Label">
+                <Setter Property="FontFamily" Value="Times"/>
+                <Setter Property="FontSize" Value="18"></Setter>
+                <Setter Property="TextColor" Value="RosyBrown"></Setter>
+            </Style>
+            <Style x:Key="NormalPickerText" TargetType="Picker">
+                <Setter Property="FontFamily" Value="Times"/>
+                <Setter Property="FontSize" Value="18"></Setter>
+                <Setter Property="TextColor" Value="RosyBrown"></Setter>
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
+    
 </Application>

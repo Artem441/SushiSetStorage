@@ -30,4 +30,9 @@ public class SushiSetItem : Entity
         if (newAmount is <= 0 or >= 100) return;
         Amount = newAmount;
     }
+
+    public void ChangeSushiType(Sushi sushiType)
+    {
+        SushiType = sushiType;
+    }
 }

@@ -13,6 +13,5 @@ public partial class SushiSets : ContentPage
     {
         InitializeComponent();
         BindingContext = viewModel;
-        
     }
 }

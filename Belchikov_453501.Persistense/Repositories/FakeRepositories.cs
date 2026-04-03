@@ -8,12 +8,16 @@ public class FakeSushiSetRepository : IRepository<SushiSet>
 
     public FakeSushiSetRepository()
     {
+        var random = new Random();
         _sets = new();
-        var set = new SushiSet("СуперПуперСет", DateTime.Now.AddHours(1));
+        var price = random.Next(300, 700);
+        var set = new SushiSet("СуперПуперСет", price, DateTime.Now.AddHours(1));
         set.Id = 1;
         _sets.Add(set);
-        set = new SushiSet("ДиетическийСуперСет", DateTime.Now.AddHours(1));
+        price = random.Next(300, 700);
+        set = new SushiSet("ДиетическийСуперСет", price, DateTime.Now.AddHours(1));
         set.Id = 2;
+
         _sets.Add(set);
     }
 
@@ -64,7 +68,7 @@ public class FakeSushiSetItemRepository : IRepository<SushiSetItem>
 
     public FakeSushiSetItemRepository()
     {
-        int k = 1;
+        int k = 1, count = 1;
         for (int i = 1; i <= 2; i++)
         {
             for (int j = 0; j < 10; j++)
@@ -76,13 +80,16 @@ public class FakeSushiSetItemRepository : IRepository<SushiSetItem>
                         random.NextDouble() * 100 + 200,
                         random.Next(0, 2) == 1),
                     random.Next(1, 21));
+                item.Id = count;
+                count++;
                 item.AddToSet(i);
                 _items?.Add(item);
             }
         }
     }
 
-    public async Task<SushiSetItem?> GetByIdAsync(int id, CancellationToken cancellationToken = default, params Expression<Func<SushiSetItem, object>>[]? includesProperties)
+    public async Task<SushiSetItem?> GetByIdAsync(int id, CancellationToken cancellationToken = default,
+        params Expression<Func<SushiSetItem, object>>[]? includesProperties)
     {
         throw new NotImplementedException();
     }
@@ -92,10 +99,12 @@ public class FakeSushiSetItemRepository : IRepository<SushiSetItem>
         throw new NotImplementedException();
     }
 
-    public async Task<IReadOnlyList<SushiSetItem>> ListAsync(Expression<Func<SushiSetItem, bool>>? filter, CancellationToken cancellationToken = default,
+    public async Task<IReadOnlyList<SushiSetItem>> ListAsync(Expression<Func<SushiSetItem, bool>>? filter,
+        CancellationToken cancellationToken = default,
         params Expression<Func<SushiSetItem, object>>[]? includesProperties)
     {
         var data = _items.AsQueryable();
+        if (filter is null) return data.ToList();
         return data.Where(filter).ToList();
     }
 
@@ -104,7 +113,7 @@ public class FakeSushiSetItemRepository : IRepository<SushiSetItem>
         await Task.CompletedTask;
     }
 
-    public  Task UpdateAsync(SushiSetItem entity, CancellationToken cancellationToken = default)
+    public Task UpdateAsync(SushiSetItem entity, CancellationToken cancellationToken = default)
     {
         throw new NotImplementedException();
     }
@@ -114,7 +123,8 @@ public class FakeSushiSetItemRepository : IRepository<SushiSetItem>
         await Task.CompletedTask;
     }
 
-    public async Task<SushiSetItem?> FirstOrDefaultAsync(Expression<Func<SushiSetItem, bool>> filter, CancellationToken cancellationToken = default)
+    public async Task<SushiSetItem?> FirstOrDefaultAsync(Expression<Func<SushiSetItem, bool>> filter,
+        CancellationToken cancellationToken = default)
     {
         throw new NotImplementedException();
     }

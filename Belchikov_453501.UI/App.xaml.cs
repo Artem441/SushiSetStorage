@@ -4,13 +4,33 @@ namespace Belchikov_453501.UI;
 
 public partial class App : Microsoft.Maui.Controls.Application
 {
+    [Obsolete("Obsolete")]
     public App()
     {
         InitializeComponent();
+        MainPage = new AppShell();
     }
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        return new Window(new AppShell());
+        var window = base.CreateWindow(activationState);
+        const double desiredWidth = 470;
+        const double desiredHeight = 730;
+
+        window.Width = desiredWidth;
+        window.Height = desiredHeight;
+
+        
+        window.MinimumWidth = desiredWidth;
+        window.MaximumWidth = desiredWidth;     
+        window.MinimumHeight = desiredHeight;
+        window.MaximumHeight = desiredHeight;   
+
+        
+        window.X = (DeviceDisplay.Current.MainDisplayInfo.Width / DeviceDisplay.Current.MainDisplayInfo.Density - desiredWidth) / 2;
+        window.Y = (DeviceDisplay.Current.MainDisplayInfo.Height / DeviceDisplay.Current.MainDisplayInfo.Density - desiredHeight) / 2;
+
+        return window;
+        
     }
 }

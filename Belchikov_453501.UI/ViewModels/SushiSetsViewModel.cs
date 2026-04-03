@@ -17,14 +17,22 @@ public partial class SushiSetsViewModel : ObservableObject
 
     public ObservableCollection<SushiSetItem> Items { get; set; } = new();
     public ObservableCollection<SushiSet> Sets { get; set; } = new();
-    [ObservableProperty] private SushiSet selectedSet;
+    [ObservableProperty] private SushiSet _selectedSet;
 
     [RelayCommand]
-    async Task UpdateSetList() => await GetSets();
+    private async Task UpdateSetList() => await GetSets();
+
+    //[RelayCommand]
+    //async Task UpdateItemList() => await GetItems();
 
     [RelayCommand]
-    async Task UpdateItemList() => await GetItems();
-
+    private async Task UpdateMembersList()
+    {
+        if (SelectedSet is null) return; // <-- защита от null
+        await GetItems();
+    }
+    
+    
     private async Task GetSets()
     {
         var sets = await _mediator.Send(new GetAllSetsRequest());

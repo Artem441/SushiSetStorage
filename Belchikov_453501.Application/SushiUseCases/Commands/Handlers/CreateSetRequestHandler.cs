@@ -5,7 +5,7 @@ public class CreateSetRequestHandler(IUnitOfWork unitOfWork) : IRequestHandler<C
 {
     public async Task Handle(CreateSetRequest request, CancellationToken cancellationToken)
     {
-        var set = new SushiSet(request.Name, request.CreationDate);
+        var set = new SushiSet(request.Name,request.Price, request.CreationDate);
         await unitOfWork.SushiSetRepository.AddAsync(set, cancellationToken);
         await unitOfWork.SaveAllAsync();
     }

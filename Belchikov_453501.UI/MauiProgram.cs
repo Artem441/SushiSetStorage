@@ -1,7 +1,11 @@
-﻿using Belchikov_453501.Application;
+﻿using System.Reflection;
+using Belchikov_453501.Application;
 using Belchikov_453501.Persistense;
+using Belchikov_453501.Persistense.Data;
 using Microsoft.Extensions.Logging;
 using CommunityToolkit.Maui;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 
 
 namespace Belchikov_453501.UI;
@@ -10,6 +14,8 @@ public static class MauiProgram
 {
     public static MauiApp CreateMauiApp()
     {
+        const string settingsStream = "Belchikov_453501.UI.appsettings.json";
+        
         var builder = MauiApp.CreateBuilder();
         builder
             .UseMauiApp<App>()
@@ -19,11 +25,31 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             });
+            
+        var a = Assembly.GetExecutingAssembly();
+        using var stream = a.GetManifestResourceStream(settingsStream);
+        if (stream != null) builder.Configuration.AddJsonStream(stream);
+
+        var connStr = builder.Configuration
+            .GetConnectionString("SqliteConnection");
+        var dataDirectory = FileSystem.Current.AppDataDirectory + "/";
+        if (connStr != null) connStr = string.Format(connStr, dataDirectory);
+        
+        Console.WriteLine($"DB_PATH_FOR_RIDER: {dataDirectory}SushiSets.db");
+        
+        var options = new DbContextOptionsBuilder<AppDbContext>()
+            .UseSqlite(connStr)
+            .Options;
+        
         builder.Services
-            .AddPersistence()
+            .AddPersistence(options)
             .AddApplication()
             .RegisterPages()
             .RegisterViewModel();
+
+        DbInitializer.Initialize(builder.Services.BuildServiceProvider())
+            .Wait();
+        
 
 #if DEBUG
         builder.Logging.AddDebug();

@@ -4,23 +4,85 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:Belchikov_453501.UI.ViewModels"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:entities="clr-namespace:Belchikov_453501.Domain.Entities;assembly=Belchikov_453501.Domain"
+             xmlns:converter="clr-namespace:Belchikov_453501.UI.ValueConverters"
              x:Name="StartPage"
              x:DataType="models:SushiSetsViewModel"
              x:Class="Belchikov_453501.UI.Pages.SushiSets"
              Title="StartPage">
     <ContentPage.Behaviors>
-        <toolkit:EventToCommandBehavior 
+        <toolkit:EventToCommandBehavior
             EventName="Loaded"
             Command="{Binding UpdateSetListCommand}"
-            BindingContext="{Binding BindingContext,Source={x:Reference StartPage}}"/>
+            BindingContext="{Binding BindingContext,Source={x:Reference StartPage}}" />
     </ContentPage.Behaviors>
+    <ContentPage.Resources>
+        <toolkit:IsNotNullConverter x:Key="IsNotNullConverter" />
+        <converter:AmountToColorValueConverter x:Key="ConverterKey"/>
+    </ContentPage.Resources>
     <ContentPage.Content>
-        <VerticalStackLayout Padding="20">
-            <Label Text="Выберите SushiItem" FontSize="18" Margin="0.1"/>
-            <Picker Title="Выберите SushiSet"
-                    ItemsSource="{Binding  Sets}"
-                    ItemDisplayBinding="{Binding Name}"
-                    SelectedItem="{Binding SelectedSet}"/>
-        </VerticalStackLayout> 
+        <Grid RowDefinitions="Auto, Auto, *" Padding="15">
+
+            <VerticalStackLayout Grid.Row="0">
+                <Label Text="Выберите SushiItem"
+                       Style="{StaticResource NormalText}"
+                       FontSize="22"
+                       Margin="4" />
+
+                <Picker Title="Выберите SushiSet"
+                        Style="{StaticResource NormalPickerText}"
+                        ItemsSource="{Binding Sets}"
+                        ItemDisplayBinding="{Binding Name}"
+                        SelectedItem="{Binding SelectedSet}">
+                    <Picker.Behaviors>
+                        <toolkit:EventToCommandBehavior
+                            EventName="SelectedIndexChanged"
+                            Command="{Binding BindingContext.UpdateMembersListCommand, Source={x:Reference StartPage}}" />
+                    </Picker.Behaviors>
+                </Picker>
+            </VerticalStackLayout>
+
+            <Grid Grid.Row="1"
+                  ColumnDefinitions="*, Auto"
+                  Margin="0,10"
+                  IsVisible="{Binding SelectedSet, Converter={StaticResource IsNotNullConverter}}">
+                <Label Grid.Column="0"
+                       VerticalTextAlignment="End"
+                       Text="Creation date"
+                       Style="{StaticResource NormalText}"
+                       TextColor="RosyBrown"
+                       FontSize="20" />
+                <Label Grid.Column="1"
+                       VerticalTextAlignment="End"
+                       Text="{Binding SelectedSet.CreationDate, StringFormat='{0:dd.MM.yyyy}'}"
+                       Style="{StaticResource NormalText}" />
+            </Grid>
+
+            <CollectionView Grid.Row="2"
+                            ItemsSource="{Binding Items}"
+                            Margin="0,0,0,10">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="entities:SushiSetItem">
+                        <Border Margin="0,5"
+                                Padding="10"
+                                Stroke="{Binding Amount, Converter={StaticResource ConverterKey}}"
+                                StrokeThickness="3"
+                                BackgroundColor="WhiteSmoke">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Label Text="{Binding SushiType.Name}"
+                                   Style="{StaticResource NormalText}" />
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.EmptyView>
+                    <Label Text="Список пуст или загружается..."
+                           Style="{StaticResource NormalText}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </Grid>
     </ContentPage.Content>
 </ContentPage>
