@@ -7,8 +7,8 @@ internal class DeleteItemRequestHandler(IUnitOfWork unitOfWork) : IRequestHandle
     public async Task Handle(DeleteItemRequest request, CancellationToken cancellationToken)
     {
         var item = await unitOfWork.SushiSetItemRepository.GetByIdAsync(request.Id, cancellationToken);
-        if (item is  null) return;
-        
+        if (item is null) return;
+
         await unitOfWork.SushiSetItemRepository.DeleteAsync(item, cancellationToken);
         await unitOfWork.SaveAllAsync();
     }

@@ -9,7 +9,7 @@ public static class DependencyInjection
         this IServiceCollection services)
     {
         services.AddTransient<SushiSets>()
-            .AddTransient<ItemDetails>();
+            .AddTransient<ItemDetailsContentPage>();
         return services;
     }
 

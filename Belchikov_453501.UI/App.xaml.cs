@@ -10,8 +10,8 @@ public partial class App : Microsoft.Maui.Controls.Application
     {
         InitializeComponent();
         MainPage = new AppShell();
-        Routing.RegisterRoute(nameof(ItemDetails),
-            typeof(ItemDetails));
+        Routing.RegisterRoute(nameof(ItemDetailsContentPage),
+            typeof(ItemDetailsContentPage));
     }
 
     protected override Window CreateWindow(IActivationState? activationState)

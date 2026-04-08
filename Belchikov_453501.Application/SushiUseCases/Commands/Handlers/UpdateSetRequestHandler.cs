@@ -6,10 +6,10 @@ public class UpdateSetRequestHandler(IUnitOfWork unitOfWork) : IRequestHandler<U
 {
     public async Task Handle(UpdateSetRequest request, CancellationToken cancellationToken)
     {
-        var item = await unitOfWork.SushiSetRepository.GetByIdAsync(request.Id, cancellationToken);
-        if (item is null) return;
-        item.ChangeData(request.Name, request.Price, request.CreationDate);
-        await unitOfWork.SushiSetRepository.UpdateAsync(item, cancellationToken);
+        var set = await unitOfWork.SushiSetRepository.GetByIdAsync(request.Id, cancellationToken);
+        if (set is null) return;
+        set.ChangeData(request.Name, request.Price, request.CreationDate);
+        await unitOfWork.SushiSetRepository.UpdateAsync(set, cancellationToken);
         await unitOfWork.SaveAllAsync();
     }
 }

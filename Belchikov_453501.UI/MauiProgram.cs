@@ -1,5 +1,7 @@
 ﻿using System.Reflection;
 using Belchikov_453501.Application;
+using Belchikov_453501.Domain.Abstractions;
+using Belchikov_453501.FileAccess.Services;
 using Belchikov_453501.Persistense;
 using Belchikov_453501.Persistense.Data;
 using Microsoft.Extensions.Logging;
@@ -42,6 +44,8 @@ public static class MauiProgram
             .Options;
         
         builder.Services
+            .AddSingleton<IImageService>
+                (new ImageService(FileSystem.Current.AppDataDirectory)) // можно было было бы и в FileAcсess внести это подклчение но не хотел подключать туда пакет и связь 
             .AddPersistence(options)
             .AddApplication()
             .RegisterPages()
