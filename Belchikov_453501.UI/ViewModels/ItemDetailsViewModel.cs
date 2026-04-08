@@ -22,11 +22,36 @@ public partial  class ItemDetailsViewModel : ObservableObject
         _mediator = mediator;
     }
 
-    
+    partial void OnItemChanged(SushiSetItem? value)
+    {
+        if (value is not null)
+        {
+            Name = value.SushiType.Name;
+            Calorie = value.SushiType.Calorie;
+            Diet = value.SushiType.Diet;
+            Amount = value.Amount;
+        }
+    }
+
+    public async Task RefreshAsync()
+    {
+        if (Item is null) return;
+        Item = await _mediator.Send(new GetItemInfoByIdRequest(Item.Id));
+        if (Item is null) return;
+        Name = Item.SushiType.Name;
+        Calorie = Item.SushiType.Calorie;
+        Diet = Item.SushiType.Diet;
+        Amount = Item.Amount;
+    }
     
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ImagePath))]
     private SushiSetItem? _item;
+
+    [ObservableProperty] private string _name;
+    [ObservableProperty] private double _calorie;
+    [ObservableProperty] private bool _diet;
+    [ObservableProperty] private int _amount;
 
     public ObservableCollection<SushiSet> AllSets { get; set; } = [];
 

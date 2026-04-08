@@ -1,9 +1,29 @@
-<?xml version="1.0" encoding="utf-8"?>
-
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Belchikov_453501.UI.Pages.AddEditItemPage">
-    <ContentPage.Content>
-        
-    </ContentPage.Content>
+             xmlns:models="clr-namespace:Belchikov_453501.UI.ViewModels"
+             x:DataType="models:AddEditItemViewModel"
+             x:Class="Belchikov_453501.UI.Pages.AddEditItemPage"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <Label Text="Название" />
+            <Entry Text="{Binding Name}" Placeholder="Введите название" />
+
+            <Label Text="Калории" />
+            <Entry Text="{Binding Calorie}" Keyboard="Numeric" Placeholder="0" />
+
+            <Label Text="Диетическое" />
+            <Switch IsToggled="{Binding Diet}" />
+
+            <Label Text="Количество (1–99)" />
+            <Entry Text="{Binding Amount}" Keyboard="Numeric" Placeholder="0" />
+
+            <Button Text="Сохранить"
+                    Command="{Binding SaveCommand}"
+                    Margin="0,20,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

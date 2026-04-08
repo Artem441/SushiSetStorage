@@ -20,6 +20,9 @@
         <toolkit:IsNotNullConverter x:Key="IsNotNullConverter" />
         <converter:AmountToColorValueConverter x:Key="ConverterKey" />
     </ContentPage.Resources>
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+ Набор" Command="{Binding AddSetCommand}"/>
+    </ContentPage.ToolbarItems>
     <ContentPage.Content>
         <Grid RowDefinitions="Auto, Auto, *" Padding="15">
 
@@ -74,7 +77,7 @@
                                     Source={RelativeSource
                                     AncestorType={x:Type models:SushiSetsViewModel} },
                                     Path=ShowDetailsCommand}" 
-                                    CommandParameter="{Binding}">
+                                    CommandParameter="{Binding }">
                                 </TapGestureRecognizer>
                             </Border.GestureRecognizers>
                             <Border.StrokeShape>

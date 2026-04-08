@@ -8,8 +8,11 @@ public static class DependencyInjection
     public static IServiceCollection RegisterPages(
         this IServiceCollection services)
     {
-        services.AddTransient<SushiSets>()
-            .AddTransient<ItemDetailsContentPage>();
+        services
+            .AddTransient<SushiSets>()
+            .AddTransient<ItemDetailsContentPage>()
+            .AddTransient<AddEditItemPage>()
+            .AddTransient<AddEditSetPage>();
         return services;
     }
 
@@ -17,7 +20,9 @@ public static class DependencyInjection
         this IServiceCollection services)
     {
         services.AddTransient<SushiSetsViewModel>()
-            .AddTransient<ItemDetailsViewModel>();
+            .AddTransient<ItemDetailsViewModel>()
+            .AddTransient<AddEditItemViewModel>()
+            .AddTransient<AddEditSetViewModel>();
 
         return services;
     }

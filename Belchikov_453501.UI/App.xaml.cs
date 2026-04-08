@@ -12,13 +12,17 @@ public partial class App : Microsoft.Maui.Controls.Application
         MainPage = new AppShell();
         Routing.RegisterRoute(nameof(ItemDetailsContentPage),
             typeof(ItemDetailsContentPage));
+        Routing.RegisterRoute(nameof(AddEditItemPage),
+            typeof(AddEditItemPage));
+        Routing.RegisterRoute(nameof(AddEditSetPage),
+            typeof(AddEditSetPage));
     }
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
         var window = base.CreateWindow(activationState);
         const double desiredWidth = 460;
-        const double desiredHeight = 740;
+        const double desiredHeight = 800;
 
         window.Width = desiredWidth;
         window.Height = desiredHeight;

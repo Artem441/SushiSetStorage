@@ -24,7 +24,7 @@ public partial class AddEditItemViewModel : ObservableObject
     partial void OnItemIdChanged(int value)
     {
         if (value > 0)
-            LoadItemAsync(value).ConfigureAwait(false);
+            MainThread.BeginInvokeOnMainThread(async void () => await LoadItemAsync(value));
     }
 
     [ObservableProperty] private string _name = string.Empty;
@@ -53,12 +53,12 @@ public partial class AddEditItemViewModel : ObservableObject
         if (IsEditMode)
         {
             await _mediator.Send(new UpdateItemRequest
-                (Name, Calorie, Diet, Amount, SetId));
+                (Name, Calorie, Diet, Amount, ItemId));
         }
         else
         {
             await _mediator.Send(new AddSushiSetItemToSetCommand
-                (Name, Calorie, Diet, Amount, SetId));
+                (Name, Calorie, Diet, Amount, ItemId));
         }
 
         await Shell.Current.GoToAsync("..");
