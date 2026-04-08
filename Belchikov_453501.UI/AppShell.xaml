@@ -7,13 +7,28 @@
     xmlns:pages="clr-namespace:Belchikov_453501.UI.Pages"
     Title="Belchikov_453501.UI">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
-    <ShellContent
-        Title="SushiSets list"
-        ContentTemplate="{DataTemplate pages:SushiSets}"
-        Route="SushiSets"/>
+    <Shell.Resources>
+        <FontImageSource x:Key="HomeIcon"
+                         FontFamily="FontAwesome"
+                         Glyph="&#xf015;"
+                         Color="White"
+                         Size="22"/>
+        <FontImageSource x:Key="SushiIcon"
+                         FontFamily="FontAwesome"
+                         Glyph="&#xf07a;"
+                         Color="White"
+                         Size="22"/>
+    </Shell.Resources>
+    <FlyoutItem Title="Главная" Icon="{StaticResource HomeIcon}">
+        <ShellContent
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Наборы суши" Icon="{StaticResource SushiIcon}">
+        <ShellContent
+            ContentTemplate="{DataTemplate pages:SushiSets}"
+            Route="SushiSets"/>
+    </FlyoutItem>
 
 </Shell>

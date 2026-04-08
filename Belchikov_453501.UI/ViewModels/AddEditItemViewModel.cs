@@ -1,13 +1,13 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Belchikov_453501.UI.ViewModels;
+
 using Belchikov_453501.Application.SushiUseCases.Queries.Requests;
 using Belchikov_453501.Application.SushiUseCases.Commands.Requests;
 using CommunityToolkit.Mvvm.Input;
 
-
-[QueryProperty(nameof(SetId) ,"SetId")]
-[QueryProperty(nameof(ItemId),"ItemId")]
+[QueryProperty(nameof(SetId), "SetId")]
+[QueryProperty(nameof(ItemId), "ItemId")]
 public partial class AddEditItemViewModel : ObservableObject
 {
     private readonly IMediator _mediator;
@@ -19,7 +19,8 @@ public partial class AddEditItemViewModel : ObservableObject
 
     [ObservableProperty] private int _setId;
 
-    [ObservableProperty] private int _itemId;
+    [ObservableProperty] [NotifyPropertyChangedFor(nameof(Title))]
+    private int _itemId;
 
     partial void OnItemIdChanged(int value)
     {
@@ -58,7 +59,7 @@ public partial class AddEditItemViewModel : ObservableObject
         else
         {
             await _mediator.Send(new AddSushiSetItemToSetCommand
-                (Name, Calorie, Diet, Amount, ItemId));
+                (Name, Calorie, Diet, Amount, SetId));
         }
 
         await Shell.Current.GoToAsync("..");

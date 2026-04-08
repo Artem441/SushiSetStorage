@@ -13,9 +13,11 @@
     <ContentPage.Resources>
         <toolkit:IsNotNullConverter x:Key="IsNotNullConverter" />
         <converter:AmountToColorValueConverter x:Key="ConverterKey" />
+        <converter:IdToImageConverter x:Key="IdToImageConverter" />
     </ContentPage.Resources>
     <ContentPage.ToolbarItems>
         <ToolbarItem Text="+ Набор" Command="{Binding AddSetCommand}"/>
+        <ToolbarItem Text="+ Cуши" Command="{Binding AddItemCommand}"/>
     </ContentPage.ToolbarItems>
     <ContentPage.Content>
         <Grid RowDefinitions="Auto, Auto, *" Padding="15">
@@ -61,7 +63,7 @@
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="entities:SushiSetItem">
                         <Border Margin="0,5"
-                                Padding="10"
+                                Padding="15"
                                 Stroke="{Binding Amount, Converter={StaticResource ConverterKey}}"
                                 StrokeThickness="3"
                                 BackgroundColor="WhiteSmoke">
@@ -77,8 +79,16 @@
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="8" />
                             </Border.StrokeShape>
-                            <Label Text="{Binding SushiType.Name}"
-                                   Style="{StaticResource NormalText}" />
+                            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto">
+                                <Border Grid.Column="0" WidthRequest="50" HeightRequest="50" Margin="0,0,10,0">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="25" />
+                                    </Border.StrokeShape>
+                                    <Image Source="{Binding Id, Converter={StaticResource IdToImageConverter}}" Aspect="AspectFill" />
+                                </Border>
+                                <Label Grid.Column="1" Text="{Binding SushiType.Name}"
+                                       Style="{StaticResource NormalText}" VerticalOptions="Center" />
+                            </Grid>
                         </Border>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
