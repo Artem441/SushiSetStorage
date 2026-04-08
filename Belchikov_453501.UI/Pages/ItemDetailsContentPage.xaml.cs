@@ -12,14 +12,16 @@ public partial class ItemDetailsContentPage : ContentPage
     private readonly ItemDetailsViewModel _vm;
     public ItemDetailsContentPage(ItemDetailsViewModel viewModel)
     {
-        InitializeComponent();
         BindingContext = viewModel;
         _vm = viewModel;
+        InitializeComponent();
+        
     }
 
     protected override async  void OnAppearing()
     {
         base.OnAppearing();
         await _vm.RefreshAsync();
+        await _vm.LoadSetsAsync();
     }
 }

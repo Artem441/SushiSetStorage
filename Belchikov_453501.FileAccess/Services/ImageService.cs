@@ -19,7 +19,7 @@ public class ImageService(string baseDirectory) : IImageService
         await using var destStream = File.OpenWrite(destPath);
         await imageStream.CopyToAsync(destStream);
     }
-
+    
     public void EnsureDirectoryExists()
     {
         Directory.CreateDirectory(_imageDirectory);

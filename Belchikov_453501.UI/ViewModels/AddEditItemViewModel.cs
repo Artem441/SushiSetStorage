@@ -32,7 +32,7 @@ public partial class AddEditItemViewModel : ObservableObject
     [ObservableProperty] private bool _diet;
     [ObservableProperty] private int _amount;
 
-    public bool IsEditMode => ItemId > 0;
+    private bool IsEditMode => ItemId > 0;
     public string Title => IsEditMode ? "Редактировать суши" : "Добавить суши";
 
     private async Task LoadItemAsync(int id)

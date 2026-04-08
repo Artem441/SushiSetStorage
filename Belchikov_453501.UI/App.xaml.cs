@@ -21,7 +21,7 @@ public partial class App : Microsoft.Maui.Controls.Application
     protected override Window CreateWindow(IActivationState? activationState)
     {
         var window = base.CreateWindow(activationState);
-        const double desiredWidth = 460;
+        const double desiredWidth = 485;
         const double desiredHeight = 800;
 
         window.Width = desiredWidth;

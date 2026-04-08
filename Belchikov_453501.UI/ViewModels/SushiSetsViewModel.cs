@@ -42,6 +42,8 @@ public partial class SushiSetsViewModel(IMediator mediator) : ObservableObject
         if (value is not null)
             _lastSelectedSetId = value.Id;
     }
+    
+
     public async Task RefreshAsync()
     {
         await GetSets();

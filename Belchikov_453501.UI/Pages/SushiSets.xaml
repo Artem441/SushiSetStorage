@@ -10,12 +10,6 @@
              x:DataType="models:SushiSetsViewModel"
              x:Class="Belchikov_453501.UI.Pages.SushiSets"
              Title="StartPage">
-    <ContentPage.Behaviors>
-        <toolkit:EventToCommandBehavior
-            EventName="Loaded"
-            Command="{Binding UpdateSetListCommand}"
-            BindingContext="{Binding BindingContext,Source={x:Reference StartPage}}" />
-    </ContentPage.Behaviors>
     <ContentPage.Resources>
         <toolkit:IsNotNullConverter x:Key="IsNotNullConverter" />
         <converter:AmountToColorValueConverter x:Key="ConverterKey" />

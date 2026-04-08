@@ -20,6 +20,7 @@ public partial  class ItemDetailsViewModel : ObservableObject
     {
         _imageService = imageService;
         _mediator = mediator;
+        _name = string.Empty;
     }
 
     partial void OnItemChanged(SushiSetItem? value)
@@ -56,6 +57,15 @@ public partial  class ItemDetailsViewModel : ObservableObject
     public ObservableCollection<SushiSet> AllSets { get; set; } = [];
 
     [ObservableProperty] private SushiSet? _selectedTargetSet;
+    
+    // добавил для наборов в перемещении из 1 в другой
+    private int _lastSelectedSetId;
+
+    partial void OnSelectedTargetSetChanged(SushiSet? value)
+    {
+        if (value is not null)
+            _lastSelectedSetId = value.Id;
+    }
 
     public string ImagePath => Item is not null && _imageService.ImageExists(Item.Id)
         ? _imageService.GetImagePath(Item.Id)
@@ -90,13 +100,14 @@ public partial  class ItemDetailsViewModel : ObservableObject
     {
         if (Item is null) return;
 
+        
         var result = await FilePicker.Default.PickAsync(new PickOptions
         {
             PickerTitle = "Выберите изображения",
             FileTypes=FilePickerFileType.Images
         });
         if (result is null) return;
-
+        
         await using var stream = await result.OpenReadAsync();
         await _imageService.SaveImageAsync(Item.Id, stream);
         
@@ -111,7 +122,18 @@ public partial  class ItemDetailsViewModel : ObservableObject
         {
             AllSets.Clear();
             foreach(var s in sets) AllSets.Add(s);
+            
+            // Восстанавливаем выбранный набор если он был выбран ранее
+            if (_lastSelectedSetId > 0)
+            {
+                SelectedTargetSet = AllSets.FirstOrDefault(s => s.Id == _lastSelectedSetId);
+            }
         });
+    }
+
+    public async Task LoadSetsAsync()
+    {
+        await LoadSets();
     }
 
     [RelayCommand]

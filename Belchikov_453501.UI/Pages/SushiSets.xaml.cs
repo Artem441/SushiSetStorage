@@ -22,4 +22,6 @@ public partial class SushiSets : ContentPage
         base.OnAppearing();
         await _vm.RefreshAsync();
     }
+
+    
 }
